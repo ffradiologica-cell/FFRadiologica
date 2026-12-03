@@ -270,7 +270,9 @@
     --orange-ink:#C2500A;   /* arancione più scuro, leggibile come testo */
     --cyan:#00B5CC;
     --postit:#FFEB80;
-    --highlight:var(--orange);
+    --highlight:#FFA866;   /* arancione più tenue per le sottolineature */
+    --ink-dim:#3E3E38;     /* grigio dei testi più scuro */
+    --ink-faint:#6E6E66;
     --red:var(--orange);
   }
   h1,h2{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:0;line-height:1.08}
