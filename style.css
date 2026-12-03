@@ -294,3 +294,21 @@
   }
   .postit span{transform:rotate(22deg)}
   @media(max-width:860px){ .postit{top:-22px;right:-10px;width:128px;height:116px;font-size:.92rem} }
+
+  /* ---------- Personaggio disegnato ---------- */
+  .char{display:block;width:auto;height:auto;pointer-events:none;user-select:none}
+  .banner-char{position:relative;padding-right:230px;overflow:visible}
+  .char-banner{position:absolute;right:44px;bottom:0;height:250px}
+  .nf-layout{display:flex;align-items:center;gap:48px}
+  .char-404-wrap{position:relative;flex:0 0 auto;order:2;margin-left:auto;padding-top:60px}
+  .char-404{height:300px}
+  .bubble{position:absolute;top:14px;right:calc(100% + 8px);width:168px;height:auto;transform:rotate(-5deg);overflow:visible}
+  @media(max-width:860px){
+    .banner-char{padding-right:28px;padding-top:24px}
+    .char-banner{position:static;height:170px;margin:0 auto -6px}
+    .banner-char > div{width:100%}
+    .nf-layout{flex-direction:column;align-items:flex-start;gap:20px}
+    .char-404-wrap{order:0;margin:0 0 0 120px;padding-top:50px}
+    .char-404{height:190px}
+    .bubble{width:132px;top:10px;right:calc(100% - 4px)}
+  }
