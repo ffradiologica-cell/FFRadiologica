@@ -2,6 +2,7 @@
     --paper:#FBFBF9;
     --grid:#E7E7E1;
     --dot:#C9C9C0;
+    --highlight:#FFA94D;
     --ink:#141410;
     --ink-2:#3A3A34;
     --ink-dim:#5C5C54;
@@ -100,7 +101,7 @@
   .circled{position:relative;display:inline-block;white-space:nowrap;z-index:0}
   .circled::after{
     content:"";position:absolute;left:-.08em;right:-.08em;bottom:.04em;height:.46em;
-    background:#F7D84A;z-index:-1;transform:scaleX(1);transform-origin:left center;
+    background:var(--highlight);z-index:-1;transform:scaleX(1);transform-origin:left center;
   }
   .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
   .hero .cta-row{--hero-cta-width:260px}
@@ -205,7 +206,7 @@
   .clink .ct b{display:block;font-family:"Instrument Sans";font-weight:600;font-size:.96rem}
   .clink .ct span{font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-faint)}
   .text-highlight{
-    background:linear-gradient(transparent 54%, #F7D84A 54%) left bottom / 100% 100% no-repeat;
+    background:linear-gradient(transparent 54%, var(--highlight) 54%) left bottom / 100% 100% no-repeat;
     padding:0 .05em;
   }
   .legal-page{max-width:820px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px}
