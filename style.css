@@ -263,3 +263,34 @@
     @keyframes highlight{to{transform:scaleX(1)}}
     @keyframes textHighlight{to{background-size:100% 100%}}
   }
+
+  /* ---------- Moodboard: colori, caratteri, post-it ---------- */
+  :root{
+    --orange:#FF7A1F;
+    --orange-ink:#C2500A;   /* arancione più scuro, leggibile come testo */
+    --cyan:#00B5CC;
+    --postit:#FFEB80;
+    --highlight:var(--orange);
+    --red:var(--orange);
+  }
+  h1,h2{font-family:"Permanent Marker",cursive;font-weight:400;letter-spacing:0;line-height:1.08}
+  .brand{font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.2rem;letter-spacing:.01em;text-transform:uppercase}
+  .eyebrow{font-family:"Oswald",sans-serif;font-size:15px;font-weight:500;letter-spacing:.06em;color:var(--ink)}
+  .eyebrow::before{background:var(--cyan)}
+  .btn-donate{color:var(--ink)}
+  .support-hint,.hand,.portrait .ph b{color:var(--orange-ink)}
+  .menu a.active::after{background:var(--cyan)}
+  .foot-nav a:hover,.foot-social a:hover{color:var(--cyan)}
+  .notebox,.contact-note{border-left-color:var(--cyan)}
+  .notebox{background:var(--postit)}
+
+  .postit{
+    position:absolute;z-index:3;top:-38px;right:-30px;width:172px;height:156px;
+    display:grid;place-items:center;padding:14px;text-align:center;
+    background:var(--postit);color:var(--ink);
+    font-family:"Permanent Marker",cursive;font-size:1.2rem;line-height:1;text-transform:uppercase;white-space:nowrap;
+    transform:rotate(8deg);box-shadow:3px 6px 10px rgba(20,20,15,.18);
+    clip-path:polygon(0 0,100% 0,100% 82%,84% 100%,0 100%);
+  }
+  .postit span{transform:rotate(22deg)}
+  @media(max-width:860px){ .postit{top:-22px;right:-10px;width:128px;height:116px;font-size:.92rem} }

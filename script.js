@@ -14,3 +14,14 @@ if (menu && burger) {
     }
   });
 }
+
+// Post-it in home: una parola diversa a ogni caricamento della pagina.
+// Per cambiare le parole basta modificare questa lista.
+const postitWords = [
+  'Meraviglia!', 'Curiosità!', 'Stupore!', 'Scoperta!', 'Sorpresa!',
+  'Incanto!', 'Spettacolo!', 'Scienza!', 'Magia!', 'Wow!'
+];
+const postitWord = document.getElementById('postit-word');
+if (postitWord) {
+  postitWord.textContent = postitWords[Math.floor(Math.random() * postitWords.length)];
+}
