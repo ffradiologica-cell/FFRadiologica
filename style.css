@@ -325,3 +325,14 @@
   .legal-page strong{color:var(--ink)}
   .legal-page p{max-width:68ch}
   @media(max-width:860px){ .legal-summary{padding:20px;transform:none} .legal-page{padding:24px} }
+
+  /* ---------- Chi sono: racconto ---------- */
+  .story{max-width:62ch}
+  .story-hook{font-family:"Permanent Marker",cursive;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1;margin:0 0 14px}
+  .story-hook strong{font-weight:400;background:linear-gradient(transparent 58%, var(--postit) 58%)}
+  .story .lead{color:var(--ink);margin-bottom:8px}
+  .story .lead strong,.story p strong{color:var(--ink)}
+  .story-title{font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.5rem;letter-spacing:.01em;margin:36px 0 12px;display:flex;align-items:center;gap:10px}
+  .story-title::before{content:"";width:10px;height:10px;background:var(--cyan);flex:0 0 auto}
+  .story p{color:var(--ink-dim)}
+  @media(min-width:861px){ .about-grid .portrait{position:sticky;top:96px} }
