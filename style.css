@@ -332,7 +332,7 @@
   /* ---------- Chi sono: racconto ---------- */
   .story{max-width:62ch}
   .story-hook{font-family:"Permanent Marker",cursive;font-size:clamp(1.6rem,3vw,2.1rem);line-height:1.1;margin:0 0 14px}
-  .story-hook strong{font-weight:400;background:linear-gradient(transparent 58%, var(--postit) 58%)}
+  .story-hook strong{font-weight:400;background:linear-gradient(transparent 58%, var(--highlight) 58%)}
   .story .lead{color:var(--ink);margin-bottom:8px}
   .story .lead strong,.story p strong{color:var(--ink)}
   .story-title{font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.5rem;letter-spacing:.01em;margin:36px 0 12px;display:flex;align-items:center;gap:10px}
