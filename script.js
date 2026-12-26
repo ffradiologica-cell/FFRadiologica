@@ -57,11 +57,14 @@ const lightbox = document.getElementById('lightbox');
 const galleryLinks = [...document.querySelectorAll('.gallery-grid a')];
 if (lightbox && lightbox.showModal && galleryLinks.length) {
   const foto = lightbox.querySelector('img');
+  const didascalia = lightbox.querySelector('figcaption');
   let corrente = 0;
   const mostra = i => {
     corrente = (i + galleryLinks.length) % galleryLinks.length;
     foto.src = galleryLinks[corrente].href;
     foto.alt = galleryLinks[corrente].querySelector('img').alt;
+    const testo = galleryLinks[corrente].parentElement.querySelector('figcaption');
+    didascalia.textContent = testo ? testo.textContent : '';
   };
   galleryLinks.forEach((link, i) => link.addEventListener('click', event => {
     event.preventDefault();
@@ -71,7 +74,7 @@ if (lightbox && lightbox.showModal && galleryLinks.length) {
   lightbox.querySelector('.lightbox-prev').addEventListener('click', () => mostra(corrente - 1));
   lightbox.querySelector('.lightbox-next').addEventListener('click', () => mostra(corrente + 1));
   lightbox.addEventListener('click', event => {
-    if (event.target === lightbox || event.target.closest('.lightbox-close')) lightbox.close();
+    if (event.target === lightbox || event.target.tagName === 'FIGURE' || event.target.closest('.lightbox-close')) lightbox.close();
   });
   lightbox.addEventListener('keydown', event => {
     if (event.key === 'ArrowLeft') mostra(corrente - 1);
