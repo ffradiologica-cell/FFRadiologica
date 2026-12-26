@@ -93,6 +93,12 @@ add_action( 'wp_head', function () {
 // I testi restano come sono scritti (niente trattini o apostrofi cambiati da soli).
 add_filter( 'run_wptexturize', '__return_false' );
 
+// Le pagine create prima del certificato hanno indirizzi http: con il certificato attivo diventano https.
+add_filter( 'the_content', function ( $testo ) {
+	$http = set_url_scheme( home_url(), 'http' );
+	return is_ssl() ? str_replace( $http, set_url_scheme( $http, 'https' ), $testo ) : $testo;
+}, 20 );
+
 // Commenti: bastano nome ed email.
 add_filter( 'comment_form_default_fields', function ( $campi ) {
 	unset( $campi['url'] );
