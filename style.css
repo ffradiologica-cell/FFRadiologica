@@ -437,10 +437,10 @@
   }
 
   /* ---------- Foto che scorrono ---------- */
-  .carousel{border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);background:#fff;overflow:hidden;min-width:0}
+  .carousel{position:relative;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);background:#fff;overflow:hidden;min-width:0}
   .carousel-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
   .carousel-track::-webkit-scrollbar{display:none}
   .show-about .carousel-track img{flex:0 0 100%;width:100%;min-width:0;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;border:0;border-radius:0;box-shadow:none}
-  .carousel-bar{display:flex;justify-content:center;gap:12px;padding:10px;border-top:1.5px solid var(--ink)}
-  .carousel-bar button{width:44px;height:44px;display:grid;place-items:center;padding:0;font-size:26px;line-height:1;color:var(--ink);background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);cursor:pointer}
-  .carousel-bar .carousel-play{font-size:15px;background:#fff}
+  .carousel button{position:absolute;top:calc(50% - 23px);width:46px;height:46px;display:grid;place-items:center;padding:0;font-size:28px;line-height:1;color:var(--ink);background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);cursor:pointer}
+  .carousel-prev{left:12px}
+  .carousel-next{right:12px}

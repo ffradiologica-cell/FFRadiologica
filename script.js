@@ -82,35 +82,48 @@ if (lightbox && lightbox.showModal && galleryLinks.length) {
   });
 }
 
-// Foto che scorrono (pagina di uno spettacolo): avanzano da sole ogni 4 secondi.
-// Si fermano con il pulsante, o quando si usano le frecce o si scorre con il dito.
+// Foto che scorrono (pagina di uno spettacolo): avanzano da sole ogni 4 secondi, in cerchio.
+// Con le freccette si va avanti e indietro; si fermano finché il mouse è sopra la foto.
 const carousel = document.querySelector('.carousel');
 if (carousel) {
   const track = carousel.querySelector('.carousel-track');
-  const play = carousel.querySelector('.carousel-play');
+  const totale = track.children.length;
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // copia della prima foto in fondo: dall'ultima si torna alla prima senza riavvolgere tutto
+  const copia = track.children[0].cloneNode();
+  copia.alt = '';
+  track.append(copia);
+  let i = 0;
   let timer = null;
+  let attesa = null;
+  const sposta = behavior => track.scrollTo({ left: i * track.clientWidth, behavior });
   const vai = passo => {
-    const totale = track.children.length;
-    const i = (Math.round(track.scrollLeft / track.clientWidth) + passo + totale) % totale;
-    track.scrollTo({ left: i * track.clientWidth, behavior: fermo ? 'auto' : 'smooth' });
+    if (i >= totale && passo > 0) { i = 0; sposta('instant'); }
+    if (i <= 0 && passo < 0) { i = totale; sposta('instant'); }
+    i += passo;
+    sposta(fermo ? 'instant' : 'smooth');
   };
-  const scorri = attivo => {
-    clearInterval(timer);
-    timer = attivo ? setInterval(() => { if (!document.hidden) vai(1); }, 4000) : null;
-    play.textContent = attivo ? '❚❚' : '▶';
-    play.setAttribute('aria-label', attivo ? 'Ferma lo scorrimento' : 'Fai scorrere le foto');
+  const ferma = () => clearInterval(timer);
+  const parti = () => {
+    ferma();
+    if (!fermo) timer = setInterval(() => { if (!document.hidden) vai(1); }, 4000);
   };
-  play.addEventListener('click', () => scorri(!timer));
-  carousel.querySelector('.carousel-prev').addEventListener('click', () => { scorri(false); vai(-1); });
-  carousel.querySelector('.carousel-next').addEventListener('click', () => { scorri(false); vai(1); });
-  track.addEventListener('pointerdown', () => scorri(false));
-  track.addEventListener('wheel', event => { if (event.deltaX) scorri(false); }, { passive: true });
+  const premi = passo => { vai(passo); if (!carousel.matches(':hover')) parti(); };
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => premi(-1));
+  carousel.querySelector('.carousel-next').addEventListener('click', () => premi(1));
   track.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();
-    scorri(false);
-    vai(event.key === 'ArrowLeft' ? -1 : 1);
+    premi(event.key === 'ArrowLeft' ? -1 : 1);
   });
-  scorri(!fermo);
+  // scorrendo con il dito, si riparte dalla foto su cui ci si ferma
+  track.addEventListener('scroll', () => {
+    clearTimeout(attesa);
+    attesa = setTimeout(() => { i = Math.round(track.scrollLeft / track.clientWidth); }, 150);
+  }, { passive: true });
+  carousel.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') ferma(); });
+  carousel.addEventListener('pointerleave', parti);
+  carousel.addEventListener('focusin', event => { if (event.target.matches(':focus-visible')) ferma(); });
+  carousel.addEventListener('focusout', parti);
+  parti();
 }
