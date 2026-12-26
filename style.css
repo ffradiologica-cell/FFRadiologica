@@ -1,5 +1,6 @@
   :root{
     --paper:#FBFBF9;
+    --paper-veil:rgba(255,255,255,.5);
     --grid:#E7E7E1;
     --dot:#C9C9C0;
     --highlight:#FFA94D;
@@ -21,7 +22,8 @@
     margin:0;
     color:var(--ink);
     background-color:var(--paper);
-    background-image:url("image/carta-quadretti.webp");
+    /* velo bianco sopra la carta: alzare --paper-veil per schiarire ancora */
+    background-image:linear-gradient(var(--paper-veil),var(--paper-veil)),url("image/carta-quadretti.webp");
     background-size:900px 600px;
     background-repeat:repeat;
     background-position:0 0;
