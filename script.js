@@ -25,3 +25,14 @@ const postitWord = document.getElementById('postit-word');
 if (postitWord) {
   postitWord.textContent = postitWords[Math.floor(Math.random() * postitWords.length)];
 }
+
+// Newsletter: modulo provvisorio della pagina Blog. Non invia e non salva nulla.
+// Da togliere quando si inserisce il modulo vero di EmailOctopus.
+const newsletterForm = document.getElementById('newsletter-form');
+if (newsletterForm) {
+  newsletterForm.addEventListener('submit', event => {
+    event.preventDefault();
+    document.getElementById('newsletter-msg').textContent =
+      'Modulo di prova: non è ancora collegato, la tua email non è stata inviata.';
+  });
+}
