@@ -26,7 +26,7 @@ if (postitWord) {
   postitWord.textContent = postitWords[Math.floor(Math.random() * postitWords.length)];
 }
 
-// Newsletter (pagina Blog): il modulo di EmailOctopus ha alcuni testi solo in inglese.
+// Newsletter (Home e pagina Blog): il modulo di EmailOctopus ha alcuni testi solo in inglese.
 // Qui vengono mostrati in italiano.
 const newsletterForm = document.querySelector('.newsletter-form');
 if (newsletterForm) {
