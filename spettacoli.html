@@ -33,7 +33,14 @@
     <div class="menu" id="menu">
       <a href="index.html">Home</a>
       <a href="chi-sono.html">Chi sono</a>
-      <a href="spettacoli.html" class="active">Spettacoli</a>
+      <div class="menu-group">
+        <a href="spettacoli.html" class="active">Spettacoli</a>
+        <div class="submenu">
+          <a href="piccolo-circo-degli-errori.html">Il Piccolo Circo degli Errori</a>
+          <a href="sensi.html">SENSI: a Science Show</a>
+          <a href="prossime-date.html">Tutte le prossime date</a>
+        </div>
+      </div>
       <a href="blog.html">Blog</a>
       <a href="contatti.html">Contattami</a>
     </div>
@@ -49,8 +56,8 @@
     <div class="sec-head"><span class="eyebrow">Spettacoli</span><h2>La Medicina? Uno <span class="text-highlight">spettacolo</span>!</h2>
       <p class="lead">Una selezione di <strong>spettacoli</strong> e <strong>incontri</strong> sulla <strong>radiologia</strong>, sulla <strong>medicina</strong> e non solo! Adattabili all'<strong>età dei partecipanti</strong> e al <strong>tempo a disposizione</strong>.<br><strong>Scrivimi</strong> per avere più informazioni sugli spettacoli per <strong>festival</strong>, <strong>scuole</strong> o <strong>eventi privati</strong>!</p></div>
     <section class="dates" id="prossime-date" aria-labelledby="prossime-date-titolo">
-      <h2 id="prossime-date-titolo">Prossime date</h2>
-      <!-- Una <li> per ogni data, dalla più vicina. data-giorno serve a nasconderla da sola dal giorno dopo.
+      <div class="latest-head"><h2 id="prossime-date-titolo">Prossime date</h2><a class="card-link" href="prossime-date.html">Tutte le prossime date <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <!-- Le date più vicine (al massimo tre); l'elenco completo è in prossime-date.html. data-giorno serve a nasconderla da sola dal giorno dopo.
            Il pulsante "Salva nel calendario" apre il file della data nella cartella date/. -->
       <ul class="dates-list">
         <li class="date" data-giorno="2027-01-31">

@@ -446,8 +446,10 @@
   .carousel-next{right:12px}
 
   /* ---------- Prossime date (Spettacoli) ---------- */
+  .sec-head h1{margin:16px 0 0;font-size:clamp(1.9rem,3.8vw,2.9rem)}
   .dates{padding:0;margin-bottom:56px}
-  .dates h2{font-size:clamp(1.5rem,2.7vw,2rem);margin-bottom:20px}
+  .dates > .latest-head{margin-bottom:20px}
+  .dates > .latest-head h2{font-size:clamp(1.5rem,2.7vw,2rem)}
   .dates-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
   .date{display:flex;align-items:center;gap:26px;padding:20px 24px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow)}
   .date[hidden]{display:none}
@@ -456,8 +458,8 @@
   .date-day b{font-family:"Permanent Marker",cursive;font-weight:400;font-size:2.6rem;line-height:1.05}
   .date-info{flex:1;min-width:0}
   .date-info .pill{display:inline-block}
-  .date-info h3{margin:10px 0 6px;font-size:1.35rem}
-  .date-info h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .date-info h2,.date-info h3{margin:10px 0 6px;font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:1.35rem;letter-spacing:-.015em}
+  .date-info h2 a,.date-info h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
   .date-info p{margin:0;color:var(--ink-dim)}
   .date .btn{flex:0 0 auto}
   .dates-empty{margin:0;padding:20px 24px;background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);font-weight:600}
@@ -467,4 +469,22 @@
     .date-day b{font-size:2.1rem}
     .date-info{flex-basis:calc(100% - 94px);flex-grow:0}
     .date .btn{width:100%;justify-content:center}
+  }
+
+  /* ---------- Menu: lista degli spettacoli ---------- */
+  .menu-group{position:relative}
+  .menu .submenu a[aria-current]{color:var(--ink);font-weight:700}
+  @media(min-width:861px){
+    .menu-group > a{display:block}
+    .submenu{position:absolute;top:100%;left:0;min-width:270px;padding:6px 0;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .15s var(--ease),transform .15s var(--ease),visibility .15s}
+    .submenu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px} /* il mouse non perde la lista scendendo */
+    .menu-group:hover .submenu,.menu-group:focus-within .submenu{visibility:visible;opacity:1;transform:none}
+    .submenu a{display:block;padding:10px 16px;white-space:nowrap}
+    .submenu a:hover,.submenu a:focus-visible{background:var(--postit)}
+    .submenu a:last-child{margin-top:6px;padding-top:14px;border-top:1.5px dashed var(--dot)}
+  }
+  @media(max-width:860px){
+    .menu-group{display:flex;flex-direction:column}
+    .submenu{display:flex;flex-direction:column;padding-left:20px}
+    .menu .submenu a{font-size:13px}
   }
