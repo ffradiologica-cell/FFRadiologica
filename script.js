@@ -81,3 +81,36 @@ if (lightbox && lightbox.showModal && galleryLinks.length) {
     if (event.key === 'ArrowRight') mostra(corrente + 1);
   });
 }
+
+// Foto che scorrono (pagina di uno spettacolo): avanzano da sole ogni 4 secondi.
+// Si fermano con il pulsante, o quando si usano le frecce o si scorre con il dito.
+const carousel = document.querySelector('.carousel');
+if (carousel) {
+  const track = carousel.querySelector('.carousel-track');
+  const play = carousel.querySelector('.carousel-play');
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+  const vai = passo => {
+    const totale = track.children.length;
+    const i = (Math.round(track.scrollLeft / track.clientWidth) + passo + totale) % totale;
+    track.scrollTo({ left: i * track.clientWidth, behavior: fermo ? 'auto' : 'smooth' });
+  };
+  const scorri = attivo => {
+    clearInterval(timer);
+    timer = attivo ? setInterval(() => { if (!document.hidden) vai(1); }, 4000) : null;
+    play.textContent = attivo ? '❚❚' : '▶';
+    play.setAttribute('aria-label', attivo ? 'Ferma lo scorrimento' : 'Fai scorrere le foto');
+  };
+  play.addEventListener('click', () => scorri(!timer));
+  carousel.querySelector('.carousel-prev').addEventListener('click', () => { scorri(false); vai(-1); });
+  carousel.querySelector('.carousel-next').addEventListener('click', () => { scorri(false); vai(1); });
+  track.addEventListener('pointerdown', () => scorri(false));
+  track.addEventListener('wheel', event => { if (event.deltaX) scorri(false); }, { passive: true });
+  track.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    scorri(false);
+    vai(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  scorri(!fermo);
+}
