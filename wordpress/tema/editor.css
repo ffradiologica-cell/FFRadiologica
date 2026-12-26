@@ -1,0 +1,10 @@
+/* Solo dentro l'editor: niente animazioni e larghezza simile a quella del sito. */
+.is-root-container{max-width:1168px;margin-inline:auto;padding:24px}
+.is-root-container .wrap{padding:0}
+.page{animation:none}
+.circled::after,.text-highlight{animation:none!important}
+.circled::after{transform:none}
+.text-highlight{background-size:100% 100%}
+.card-click .card-link a::after{content:none}
+.about-grid .portrait{position:static}
+.wp-block-gallery.carousel{display:flex;overflow:visible;padding:10px}

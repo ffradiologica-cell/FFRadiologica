@@ -1,0 +1,24 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "color": {
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "palette": [
+        { "slug": "inchiostro", "name": "Nero", "color": "#141410" },
+        { "slug": "bianco", "name": "Bianco", "color": "#ffffff" },
+        { "slug": "arancione", "name": "Arancione", "color": "#FF7A1F" },
+        { "slug": "ciano", "name": "Ciano", "color": "#00B5CC" },
+        { "slug": "postit", "name": "Giallo post-it", "color": "#FFEB80" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        { "slug": "testo", "name": "Testo", "fontFamily": "\"Instrument Sans\", system-ui, sans-serif" },
+        { "slug": "pennarello", "name": "Pennarello", "fontFamily": "\"Permanent Marker\", cursive" }
+      ]
+    },
+    "spacing": { "blockGap": null }
+  }
+}
