@@ -26,13 +26,28 @@ if (postitWord) {
   postitWord.textContent = postitWords[Math.floor(Math.random() * postitWords.length)];
 }
 
-// Newsletter: modulo provvisorio della pagina Blog. Non invia e non salva nulla.
-// Da togliere quando si inserisce il modulo vero di EmailOctopus.
-const newsletterForm = document.getElementById('newsletter-form');
+// Newsletter (pagina Blog): il modulo di EmailOctopus ha alcuni testi solo in inglese.
+// Qui vengono mostrati in italiano.
+const newsletterForm = document.querySelector('.newsletter-form');
 if (newsletterForm) {
-  newsletterForm.addEventListener('submit', event => {
-    event.preventDefault();
-    document.getElementById('newsletter-msg').textContent =
-      'Modulo di prova: non è ancora collegato, la tua email non è stata inviata.';
-  });
+  const testi = {
+    'Your email address is required.': 'Scrivi la tua email.',
+    'Your email address looks incorrect, please try again.': 'Questa email non sembra corretta, riprova.',
+    'Please check the checkbox to indicate your consent.': 'Per iscriverti devi spuntare la casella del consenso.',
+    'This doesn\'t look like a human submission.': 'L\'invio non è riuscito, riprova.',
+    'This form has missing or invalid fields.': 'Controlla i dati inseriti e riprova.',
+    'This form is not connected to a list.': 'L\'iscrizione non è disponibile in questo momento.',
+    'Sorry, an unknown error has occurred. Please try again later.': 'Qualcosa è andato storto, riprova più tardi.'
+  };
+  const traduci = () => {
+    const email = newsletterForm.querySelector('input[type=email]');
+    if (email && email.placeholder === 'Email address') {
+      email.placeholder = 'La tua email';
+      email.setAttribute('aria-label', 'La tua email');
+    }
+    const errore = newsletterForm.querySelector('.emailoctopus-error-message');
+    if (errore && testi[errore.textContent]) errore.textContent = testi[errore.textContent];
+  };
+  new MutationObserver(traduci).observe(newsletterForm, { childList: true, subtree: true });
+  traduci();
 }

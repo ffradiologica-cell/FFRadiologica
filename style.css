@@ -349,16 +349,25 @@
   .newsletter-char{height:290px;margin-top:-28px;flex:0 0 auto}
   .newsletter-body{flex:1;min-width:0;align-self:center;padding:32px 0}
   .newsletter-body h2{margin-bottom:10px}
-  .newsletter-form > label:first-child{display:block;font-weight:600;margin-bottom:6px}
-  .newsletter-row{display:flex;gap:12px}
-  .newsletter-row input{flex:1;min-width:0;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);padding:11px 14px}
-  .newsletter-row input::placeholder{color:var(--ink-faint)}
-  .newsletter-form input:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
-  .newsletter-consent{display:flex;align-items:flex-start;gap:10px;margin-top:16px;font-size:.95rem;line-height:1.45;cursor:pointer}
-  .newsletter-consent input{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
-  .newsletter-consent a{border-bottom:1.5px solid var(--ink)}
-  .newsletter-msg{margin:14px 0 0;font-weight:600}
-  .newsletter-msg:empty{display:none}
+  /* modulo EmailOctopus: adattato allo stile del sito */
+  .newsletter .newsletter-form .inline-container{max-width:none!important}
+  .newsletter .newsletter-form .emailoctopus-form-wrapper{max-width:none;margin:0!important;padding:0!important;font-family:"Instrument Sans",sans-serif}
+  .newsletter .newsletter-form .main-form{display:flex;gap:12px;max-width:none;margin:0;padding:0}
+  .newsletter .newsletter-form .main-form > div{flex:1;min-width:0;margin:0;padding:0}
+  .newsletter .newsletter-form .emailoctopus-form-row{margin:0;padding:0}
+  .newsletter .newsletter-form input.form-control{height:52px;padding:11px 14px;font:inherit;font-size:1.05rem;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:none}
+  .newsletter .newsletter-form .main-form input.btn{width:auto!important;height:52px;margin:0;padding:0 26px;font-family:"Instrument Sans",sans-serif;font-weight:600;font-size:1rem;color:var(--ink);background:var(--orange);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+  .newsletter .newsletter-form .emailoctopus-form-row-consent{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;padding:0;text-align:left}
+  .newsletter .newsletter-form .emailoctopus-form-row-consent input{position:static;width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+  .newsletter .newsletter-form .emailoctopus-form-row-consent label{margin:0;font-family:"Instrument Sans",sans-serif;font-size:.95rem;line-height:1.45;color:var(--ink);cursor:pointer}
+  .newsletter .newsletter-form input:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+  .newsletter .newsletter-form .emailoctopus-error-message,
+  .newsletter .newsletter-form .emailoctopus-success-message{margin:0 0 12px;text-align:left;font-family:"Instrument Sans",sans-serif;font-weight:600;color:var(--ink)}
+  .newsletter .newsletter-form .emailoctopus-error-message:empty,
+  .newsletter .newsletter-form .emailoctopus-success-message:empty{display:none}
+  .newsletter .newsletter-form .mastfoot{margin:14px 0 0;padding:0;text-align:left!important}
+  .newsletter-privacy{margin:10px 0 0;font-size:.95rem}
+  .newsletter-privacy a{border-bottom:1.5px solid var(--ink)}
   .post{max-width:760px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);padding:44px}
   .post-back{display:inline-block;margin-bottom:26px;border-bottom:1.5px solid var(--ink);font-weight:600}
   .post h1{font-size:clamp(2rem,5vw,3rem);margin-bottom:16px}
@@ -374,6 +383,6 @@
     .newsletter{flex-direction:column;align-items:stretch;gap:0;padding:0 24px;margin:48px 0}
     .newsletter-body{align-self:auto;padding:26px 0 0}
     .newsletter-char{order:2;height:170px;margin:12px auto 0}
-    .newsletter-row{flex-direction:column}
-    .newsletter-row .btn{justify-content:center}
+    .newsletter .newsletter-form .main-form{flex-direction:column}
+    .newsletter .newsletter-form .main-form input.btn{width:100%!important}
   }
