@@ -347,6 +347,10 @@
   .post-feature-text{padding:34px;align-self:center}
   .post-feature h3{font-family:"Permanent Marker",cursive;font-weight:400;font-size:clamp(1.5rem,2.6vw,2.1rem);letter-spacing:0;line-height:1.1;margin-bottom:12px}
   .post-feature p{color:var(--ink-dim);margin-bottom:22px}
+  .latest{margin-top:56px;margin-bottom:56px}
+  .latest-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;margin-bottom:24px}
+  .latest-head .card-link{margin-top:0}
+  @media(min-width:861px){ .latest .g-3{grid-template-columns:repeat(3,1fr)} }
   .newsletter{display:flex;align-items:flex-end;gap:44px;margin:56px 0;padding:0 40px;background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);scroll-margin-top:90px}
   .newsletter-char{height:290px;margin-top:-28px;flex:0 0 auto}
   .newsletter-body{flex:1;min-width:0;align-self:center;padding:32px 0}
