@@ -51,3 +51,30 @@ if (newsletterForm) {
   new MutationObserver(traduci).observe(newsletterForm, { childList: true, subtree: true });
   traduci();
 }
+
+// Galleria (pagina Chi sono): un clic su una foto la apre ingrandita.
+const lightbox = document.getElementById('lightbox');
+const galleryLinks = [...document.querySelectorAll('.gallery-grid a')];
+if (lightbox && lightbox.showModal && galleryLinks.length) {
+  const foto = lightbox.querySelector('img');
+  let corrente = 0;
+  const mostra = i => {
+    corrente = (i + galleryLinks.length) % galleryLinks.length;
+    foto.src = galleryLinks[corrente].href;
+    foto.alt = galleryLinks[corrente].querySelector('img').alt;
+  };
+  galleryLinks.forEach((link, i) => link.addEventListener('click', event => {
+    event.preventDefault();
+    mostra(i);
+    lightbox.showModal();
+  }));
+  lightbox.querySelector('.lightbox-prev').addEventListener('click', () => mostra(corrente - 1));
+  lightbox.querySelector('.lightbox-next').addEventListener('click', () => mostra(corrente + 1));
+  lightbox.addEventListener('click', event => {
+    if (event.target === lightbox || event.target.closest('.lightbox-close')) lightbox.close();
+  });
+  lightbox.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') mostra(corrente - 1);
+    if (event.key === 'ArrowRight') mostra(corrente + 1);
+  });
+}

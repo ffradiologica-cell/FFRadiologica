@@ -340,6 +340,24 @@
   .story p{color:var(--ink-dim)}
   @media(min-width:861px){ .about-grid .portrait{position:sticky;top:96px} }
 
+  /* ---------- Galleria (Chi sono) ---------- */
+  .gallery{margin-top:48px}
+  .gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+  .gallery-grid a{display:block;aspect-ratio:1/1;overflow:hidden;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+  .gallery-grid a:hover,.gallery-grid a:focus-visible{transform:translate(-1px,-1px);box-shadow:var(--shadow-sm)}
+  .gallery-grid .tall{grid-row:span 2;aspect-ratio:auto}
+  .gallery-grid a{position:relative}
+  .gallery-grid img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+  @media(max-width:860px){ .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+  .lightbox{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent}
+  .lightbox[open]{display:grid;place-items:center}
+  .lightbox::backdrop{background:rgba(20,20,18,.88)}
+  .lightbox img{max-width:90vw;max-height:84vh;border:4px solid #fff}
+  .lightbox button{position:absolute;width:46px;height:46px;display:grid;place-items:center;font-size:28px;line-height:1;color:var(--ink);background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);cursor:pointer}
+  .lightbox-close{top:14px;right:14px}
+  .lightbox-prev{left:14px;top:calc(50% - 23px)}
+  .lightbox-next{right:14px;top:calc(50% - 23px)}
+
   /* ---------- Blog ---------- */
   .post-feature{display:grid;grid-template-columns:1fr 1fr;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
   .post-feature-img{border-right:1.5px solid var(--ink)}
