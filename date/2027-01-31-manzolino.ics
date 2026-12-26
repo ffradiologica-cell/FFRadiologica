@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//FFRadiologica//Prossime date//IT
+BEGIN:VEVENT
+UID:2027-01-31-manzolino@ffradiologica.it
+DTSTAMP:20261226T174500Z
+DTSTART:20270131T140000Z
+DTEND:20270131T150000Z
+SUMMARY:Il Piccolo Circo degli Errori - FFRadiologica
+LOCATION:Manzolino (MO)
+DESCRIPTION:Spettacolo di Carnevale. Info: https://www.ffradiologica.it/sp
+ ettacoli.html
+END:VEVENT
+END:VCALENDAR

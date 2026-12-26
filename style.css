@@ -444,3 +444,27 @@
   .carousel button{position:absolute;top:calc(50% - 23px);width:46px;height:46px;display:grid;place-items:center;padding:0;font-size:28px;line-height:1;color:var(--ink);background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);cursor:pointer}
   .carousel-prev{left:12px}
   .carousel-next{right:12px}
+
+  /* ---------- Prossime date (Spettacoli) ---------- */
+  .dates{padding:0;margin-bottom:56px}
+  .dates h2{font-size:clamp(1.5rem,2.7vw,2rem);margin-bottom:20px}
+  .dates-list{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+  .date{display:flex;align-items:center;gap:26px;padding:20px 24px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow)}
+  .date[hidden]{display:none}
+  .date-day{flex:0 0 auto;width:96px;padding:10px 0 12px;display:grid;justify-items:center;background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);transform:rotate(-2deg)}
+  .date-day span{font-family:"Oswald",sans-serif;font-weight:500;font-size:15px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase}
+  .date-day b{font-family:"Permanent Marker",cursive;font-weight:400;font-size:2.6rem;line-height:1.05}
+  .date-info{flex:1;min-width:0}
+  .date-info .pill{display:inline-block}
+  .date-info h3{margin:10px 0 6px;font-size:1.35rem}
+  .date-info h3 a{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+  .date-info p{margin:0;color:var(--ink-dim)}
+  .date .btn{flex:0 0 auto}
+  .dates-empty{margin:0;padding:20px 24px;background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);font-weight:600}
+  @media(max-width:860px){
+    .date{flex-wrap:wrap;align-items:flex-start;gap:18px;padding:18px}
+    .date-day{width:76px}
+    .date-day b{font-size:2.1rem}
+    .date-info{flex-basis:calc(100% - 94px);flex-grow:0}
+    .date .btn{width:100%;justify-content:center}
+  }

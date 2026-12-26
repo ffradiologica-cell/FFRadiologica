@@ -127,3 +127,14 @@ if (carousel) {
   carousel.addEventListener('focusout', parti);
   parti();
 }
+
+// Prossime date (pagina Spettacoli): dal giorno dopo lo spettacolo la data sparisce da sola.
+const dateSpettacoli = [...document.querySelectorAll('.date[data-giorno]')];
+if (dateSpettacoli.length) {
+  const adesso = new Date();
+  dateSpettacoli.forEach(voce => {
+    const [anno, mese, giorno] = voce.dataset.giorno.split('-').map(Number);
+    voce.hidden = adesso >= new Date(anno, mese - 1, giorno + 1);
+  });
+  document.querySelector('.dates-empty').hidden = dateSpettacoli.some(voce => !voce.hidden);
+}
