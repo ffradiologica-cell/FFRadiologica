@@ -113,6 +113,12 @@ p.card-link:hover::after{transform:translateX(4px)}
 .wp-block-table.facts td{padding:15px 18px;border:0;vertical-align:top;color:var(--ink-dim);font-size:.94rem}
 .wp-block-table.facts td:first-child{width:112px;padding-right:0;font-family:"Space Mono",monospace;font-size:11px;line-height:2.1;letter-spacing:.05em;color:var(--ink);white-space:nowrap}
 
+/* ---------- Spettacoli creati dal pannello ---------- */
+.show-hero.senza-foto,.show-about.una-colonna{grid-template-columns:1fr}
+.show-about dl.facts{margin-top:0}
+.show-testo > :last-child{margin-bottom:0}
+.show-testo img{height:auto}
+
 /* ---------- Contatti ---------- */
 p.clink{display:block;padding:0;color:var(--ink);font-size:1rem}
 p.clink a{display:grid;grid-template-columns:38px 1fr;column-gap:14px;align-items:center;padding:14px 16px;font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-faint);line-height:1.62}

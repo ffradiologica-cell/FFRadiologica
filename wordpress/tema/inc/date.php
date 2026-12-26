@@ -2,6 +2,7 @@
 /**
  * Date degli spettacoli: si aggiungono dal pannello, voce "Prossime date".
  * Il giorno dopo lo spettacolo la data sparisce da sola dal sito.
+ * Di un evento privato il sito mostra solo spettacolo e giorno: il resto si legge solo nel pannello.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -17,6 +18,10 @@ function ffr_campi_data() {
 		'etichetta' => array( 'Etichetta, per esempio Spettacolo di Carnevale', 'text' ),
 		'note'      => array( 'Note, per esempio Ingresso libero', 'text' ),
 	);
+}
+
+function ffr_data_privata( $id ) {
+	return 'privato' === get_post_meta( $id, '_ffr_tipo', true );
 }
 
 add_action( 'init', function () {
@@ -50,7 +55,12 @@ add_action( 'add_meta_boxes_ffr_data', function () {
 
 function ffr_riquadro_data( $post ) {
 	wp_nonce_field( 'ffr_data', 'ffr_data_nonce' );
+	$privata = ffr_data_privata( $post->ID );
 	echo '<table class="form-table"><tbody>';
+	echo '<tr><th>Tipo di evento</th><td><fieldset><legend class="screen-reader-text">Tipo di evento</legend>'
+		. '<label><input type="radio" name="ffr_tipo" value="pubblico"' . checked( $privata, false, false ) . '> Pubblico</label><br>'
+		. '<label><input type="radio" name="ffr_tipo" value="privato"' . checked( $privata, true, false ) . '> Privato</label>'
+		. '<p class="description">Di un evento privato il sito mostra solo il nome dello spettacolo, il giorno e la scritta "Evento privato". Ora, luogo, etichetta e note restano qui come promemoria per te.</p></fieldset></td></tr>';
 	foreach ( ffr_campi_data() as $campo => list( $nome, $tipo ) ) {
 		printf(
 			'<tr><th><label for="ffr_%1$s">%2$s</label></th><td><input type="%3$s" id="ffr_%1$s" name="ffr_%1$s" value="%4$s" class="regular-text"%5$s></td></tr>',
@@ -62,13 +72,25 @@ function ffr_riquadro_data( $post ) {
 		);
 	}
 	echo '<tr><th><label for="ffr_pagina">Pagina dello spettacolo</label></th><td>';
-	wp_dropdown_pages( array(
-		'name'             => 'ffr_pagina',
-		'id'               => 'ffr_pagina',
-		'selected'         => (int) get_post_meta( $post->ID, '_ffr_pagina', true ),
-		'show_option_none' => 'Nessuna',
-	) );
+	ffr_scelta_pagina( (int) get_post_meta( $post->ID, '_ffr_pagina', true ) );
 	echo '</td></tr></tbody></table>';
+}
+
+/** Elenco a discesa: prima gli spettacoli del pannello, poi le pagine. */
+function ffr_scelta_pagina( $scelta ) {
+	echo '<select name="ffr_pagina" id="ffr_pagina"><option value="0">Nessuna</option>';
+	foreach ( array( 'Spettacoli' => 'ffr_spettacolo', 'Pagine' => 'page' ) as $gruppo => $tipo ) {
+		$voci = get_posts( array( 'post_type' => $tipo, 'posts_per_page' => -1, 'orderby' => 'title', 'order' => 'ASC' ) );
+		if ( ! $voci ) {
+			continue;
+		}
+		echo '<optgroup label="' . esc_attr( $gruppo ) . '">';
+		foreach ( $voci as $voce ) {
+			echo '<option value="' . (int) $voce->ID . '"' . selected( $scelta, $voce->ID, false ) . '>' . esc_html( get_the_title( $voce ) ) . '</option>';
+		}
+		echo '</optgroup>';
+	}
+	echo '</select>';
 }
 
 add_action( 'save_post_ffr_data', function ( $id ) {
@@ -78,6 +100,7 @@ add_action( 'save_post_ffr_data', function ( $id ) {
 	foreach ( array_keys( ffr_campi_data() ) as $campo ) {
 		update_post_meta( $id, '_ffr_' . $campo, sanitize_text_field( wp_unslash( $_POST[ 'ffr_' . $campo ] ?? '' ) ) );
 	}
+	update_post_meta( $id, '_ffr_tipo', 'privato' === ( $_POST['ffr_tipo'] ?? '' ) ? 'privato' : 'pubblico' );
 	update_post_meta( $id, '_ffr_pagina', absint( $_POST['ffr_pagina'] ?? 0 ) );
 } );
 
@@ -88,12 +111,16 @@ add_filter( 'manage_ffr_data_posts_columns', function () {
 		'title'  => 'Spettacolo',
 		'giorno' => 'Giorno',
 		'luogo'  => 'Luogo',
+		'tipo'   => 'Evento',
 	);
 } );
 add_action( 'manage_ffr_data_posts_custom_column', function ( $colonna, $id ) {
 	$valore = get_post_meta( $id, '_ffr_' . $colonna, true );
 	if ( 'giorno' === $colonna && $valore ) {
 		$valore = ffr_giorno_esteso( $valore );
+	}
+	if ( 'tipo' === $colonna ) {
+		$valore = ffr_data_privata( $id ) ? 'Privato' : 'Pubblico';
 	}
 	echo esc_html( $valore );
 }, 10, 2 );
@@ -159,6 +186,11 @@ function ffr_stampa_data( $data, $livello ) {
 	foreach ( array_keys( ffr_campi_data() ) as $campo ) {
 		$valori[ $campo ] = get_post_meta( $data->ID, '_ffr_' . $campo, true );
 	}
+	$privata = ffr_data_privata( $data->ID );
+	if ( $privata ) {
+		// Fuori dal pannello non deve uscire altro, nemmeno nel codice della pagina.
+		$valori = array_merge( array_fill_keys( array_keys( $valori ), '' ), array( 'giorno' => $valori['giorno'], 'etichetta' => 'Evento privato' ) );
+	}
 	$quando = date_create( $valori['giorno'] );
 	if ( ! $quando ) {
 		return;
@@ -186,7 +218,9 @@ function ffr_stampa_data( $data, $livello ) {
 			<<?php echo $livello; ?>><?php echo $titolo; ?></<?php echo $livello; ?>>
 			<p><?php echo implode( '<br>', $righe ); ?></p>
 		</div>
+		<?php if ( ! $privata ) : ?>
 		<a class="btn btn-ghost" href="<?php echo esc_url( add_query_arg( 'calendario', $data->ID, home_url( '/' ) ) ); ?>" aria-label="<?php echo esc_attr( 'Salva nel calendario: ' . get_the_title( $data ) . ', ' . $esteso ); ?>">Salva nel calendario</a>
+		<?php endif; ?>
 	</li>
 	<?php
 }
@@ -198,7 +232,7 @@ add_action( 'template_redirect', function () {
 	}
 	$data   = get_post( absint( $_GET['calendario'] ) );
 	$giorno = $data ? get_post_meta( $data->ID, '_ffr_giorno', true ) : '';
-	if ( ! $giorno || 'ffr_data' !== $data->post_type || 'publish' !== $data->post_status ) {
+	if ( ! $giorno || 'ffr_data' !== $data->post_type || 'publish' !== $data->post_status || ffr_data_privata( $data->ID ) ) {
 		return;
 	}
 	$ora   = get_post_meta( $data->ID, '_ffr_ora', true );

@@ -8,6 +8,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require get_template_directory() . '/inc/date.php';
+require get_template_directory() . '/inc/spettacoli.php';
 require get_template_directory() . '/inc/parti.php';
 require get_template_directory() . '/inc/semina.php';
 

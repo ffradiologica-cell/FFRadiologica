@@ -19,8 +19,11 @@ function ffr_menu( $posizione, $con_sottomenu = true ) {
 	foreach ( $voci as $voce ) {
 		$figli[ (int) $voce->menu_item_parent ][] = $voce;
 	}
+	if ( $con_sottomenu ) {
+		$figli = ffr_menu_spettacoli( $voci, $figli );
+	}
 	$qui     = function ( $voce ) use ( $attuale ) {
-		return 'page' === $voce->object && $attuale && (int) $voce->object_id === $attuale;
+		return in_array( $voce->object, array( 'page', 'ffr_spettacolo' ), true ) && $attuale && (int) $voce->object_id === $attuale;
 	};
 	$link    = function ( $voce, $attributi = '' ) {
 		return '<a href="' . esc_url( $voce->url ) . '"' . $attributi . '>' . esc_html( $voce->title ) . '</a>';
