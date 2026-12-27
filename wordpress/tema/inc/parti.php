@@ -58,7 +58,7 @@ add_shortcode( 'newsletter', function ( $opzioni, $testo = '' ) {
 		. '<img class="char newsletter-char" src="' . esc_url( get_template_directory_uri() . '/sito/image/personaggio-in-piedi.webp' ) . '" alt="" loading="lazy">'
 		. '<div class="newsletter-body"><h2>Ti scrivo io!</h2><p>' . wp_kses_post( $testo ) . '</p>'
 		. '<div class="newsletter-form"><script async src="https://eomail5.com/form/' . $modulo . '.js" data-form="' . $modulo . '"></script></div>'
-		. ( $privacy ? '<p class="newsletter-privacy">Qui trovi l\'<a href="' . esc_url( get_permalink( $privacy ) ) . '">informativa privacy</a>.</p>' : '' )
+		. ( $privacy ? '<p class="newsletter-privacy">Nelle email posso misurare aperture e clic, per capire quali contenuti interessano. Qui trovi l\'<a href="' . esc_url( get_permalink( $privacy ) ) . '">informativa privacy</a>.</p>' : '' )
 		. '</div></div>';
 } );
 
