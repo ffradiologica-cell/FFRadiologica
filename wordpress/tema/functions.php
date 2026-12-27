@@ -15,6 +15,7 @@ require get_template_directory() . '/inc/ufficiale.php';
 require get_template_directory() . '/inc/mailpoet.php';
 require get_template_directory() . '/inc/statistiche.php';
 require get_template_directory() . '/inc/immagini.php';
+require get_template_directory() . '/inc/editor.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
