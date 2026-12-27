@@ -3,6 +3,7 @@
 Tema che riproduce il sito statico della cartella principale. Il sito online non dipende da questa cartella.
 
 - `tema/`: il tema. `wp.css` adatta i blocchi alla grafica di `style.css`; `inc/semina.php` crea pagine, foto, menu e date alla prima attivazione; `inc/date.php` e `inc/spettacoli.php` sono le schede del pannello.
+- `tema/inc/mailpoet.php`: prepara MailPoet (lista, modulo, impostazioni privacy). Il sito passa da EmailOctopus a MailPoet quando il modulo "Newsletter FFRadiologica" viene acceso.
 - `strumenti/crea-zip.sh CARTELLA`: crea `ffradiologica-tema.zip`, con grafica, font e immagini presi dal sito statico.
 - `strumenti/converti.mjs`: rigenera `tema/contenuti/pagine.json` dalle pagine HTML (serve un WordPress di prova in funzione).
 

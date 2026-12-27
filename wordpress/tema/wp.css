@@ -184,3 +184,21 @@ p.clink a span{align-self:start;line-height:27px}
 @media(max-width:860px){ .admin-bar .menu{top:98px} }
 @media(max-width:782px){ .admin-bar header{top:46px} .admin-bar .menu{top:112px} }
 @media(max-width:600px){ .admin-bar header{top:0} .admin-bar .menu{top:66px} #wpadminbar{position:absolute} }
+
+/* ---------- Newsletter con MailPoet ---------- */
+.newsletter .newsletter-form .mailpoet_form{padding:0!important;margin:0!important;background:none!important}
+.newsletter .newsletter-form form.mailpoet_form{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+.newsletter .newsletter-form .mailpoet_paragraph{margin:0!important;padding:0!important;text-align:left}
+.newsletter .newsletter-form .mailpoet_paragraph:has(.mailpoet_text){flex:1 1 260px;min-width:0}
+.newsletter .newsletter-form .mailpoet_paragraph:has(.mailpoet_checkbox){flex:1 0 100%}
+.newsletter .newsletter-form .mailpoet_text{width:100%!important;height:52px;padding:11px 14px!important;font:inherit!important;font-size:1.05rem!important;color:var(--ink)!important;background:#fff!important;border:1.5px solid var(--ink)!important;border-radius:var(--radius)!important}
+.newsletter .newsletter-form .mailpoet_submit{width:auto!important;height:52px;padding:0 26px!important;font-family:"Instrument Sans",sans-serif!important;font-size:1rem!important;font-weight:600;color:#fff!important;background:var(--ink)!important;border:1.5px solid var(--ink)!important;border-radius:var(--radius)!important;cursor:pointer}
+.newsletter .newsletter-form fieldset{border:0;margin:0;padding:0}
+.newsletter .newsletter-form .mailpoet_checkbox_label{display:flex!important;align-items:flex-start;gap:10px;font-size:.95rem;line-height:1.45;cursor:pointer}
+.newsletter .newsletter-form .mailpoet_checkbox{width:20px;height:20px;margin:1px 0 0;flex:0 0 auto;accent-color:var(--ink)}
+.newsletter .newsletter-form .mailpoet_message{flex:1 0 100%}
+.newsletter .newsletter-form .mailpoet_message p,.newsletter .newsletter-form .parsley-errors-list{margin:0;font-family:"Instrument Sans",sans-serif!important;font-weight:600;color:var(--ink)!important;text-align:left}
+@media(max-width:860px){ .newsletter .newsletter-form .mailpoet_paragraph:has(.mailpoet_submit),.newsletter .newsletter-form .mailpoet_submit{width:100%!important} }
+.pagina-newsletter{max-width:760px}
+.pagina-newsletter h1{margin-bottom:18px;font-size:clamp(1.9rem,4.5vw,2.8rem)}
+.pagina-newsletter a{border-bottom:1.5px solid var(--ink)}

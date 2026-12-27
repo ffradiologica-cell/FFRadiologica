@@ -51,14 +51,15 @@ function ffr_logo() {
 /** [newsletter]Testo sotto il titolo[/newsletter]: il riquadro giallo con il modulo EmailOctopus. */
 add_shortcode( 'newsletter', function ( $opzioni, $testo = '' ) {
 	$privacy = get_page_by_path( 'privacy' );
+	$mailpoet = ffr_modulo_mailpoet();
 	$modulo  = 'd83d9580-0139-11f2-82ba-a5b0eba4166f';
 	$testo   = trim( $testo ) ? $testo : 'Lascia la tua email e ti avviso quando esce un nuovo articolo del blog. Puoi cancellarti quando vuoi, con un clic.';
 
 	return '<div class="newsletter' . ( is_front_page() ? ' newsletter-home' : '' ) . '" id="newsletter">'
 		. '<img class="char newsletter-char" src="' . esc_url( get_template_directory_uri() . '/sito/image/personaggio-in-piedi.webp' ) . '" alt="" loading="lazy">'
 		. '<div class="newsletter-body"><h2>Ti scrivo io!</h2><p>' . wp_kses_post( $testo ) . '</p>'
-		. '<div class="newsletter-form"><script async src="https://eomail5.com/form/' . $modulo . '.js" data-form="' . $modulo . '"></script></div>'
-		. ( $privacy ? '<p class="newsletter-privacy">Nelle email posso misurare aperture e clic, per capire quali contenuti interessano. Qui trovi l\'<a href="' . esc_url( get_permalink( $privacy ) ) . '">informativa privacy</a>.</p>' : '' )
+		. '<div class="newsletter-form">' . ( $mailpoet ? do_shortcode( '[mailpoet_form id="' . $mailpoet . '"]' ) : '<script async src="https://eomail5.com/form/' . $modulo . '.js" data-form="' . $modulo . '"></script>' ) . '</div>'
+		. ( $privacy ? '<p class="newsletter-privacy">' . ( $mailpoet ? '' : 'Nelle email posso misurare aperture e clic, per capire quali contenuti interessano. ' ) . 'Qui trovi l\'<a href="' . esc_url( get_permalink( $privacy ) ) . '">informativa privacy</a>.</p>' : '' )
 		. '</div></div>';
 } );
 

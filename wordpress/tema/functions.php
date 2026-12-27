@@ -12,6 +12,7 @@ require get_template_directory() . '/inc/spettacoli.php';
 require get_template_directory() . '/inc/parti.php';
 require get_template_directory() . '/inc/semina.php';
 require get_template_directory() . '/inc/ufficiale.php';
+require get_template_directory() . '/inc/mailpoet.php';
 
 add_action( 'after_setup_theme', function () {
 	add_theme_support( 'title-tag' );
