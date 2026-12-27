@@ -7,3 +7,4 @@ Tema che riproduce il sito statico della cartella principale. Il sito online non
 - `strumenti/converti.mjs`: rigenera `tema/contenuti/pagine.json` dalle pagine HTML (serve un WordPress di prova in funzione).
 
 Finché l'indirizzo non è ffradiologica.it, il tema chiede ai motori di ricerca di non salvare il sito.
+Quando l'indirizzo diventa www.ffradiologica.it, `inc/ufficiale.php` aggiorna da solo i collegamenti, riapre il sito a Google e mette in bozza l'articolo di esempio. Gestisce anche i rimandi dai vecchi indirizzi `.html`.
