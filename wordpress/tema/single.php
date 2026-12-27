@@ -12,7 +12,7 @@ $blog = get_permalink( (int) get_option( 'page_for_posts' ) );
       <?php if ( has_excerpt() ) : ?>
         <p class="lead"><?php echo esc_html( get_the_excerpt() ); ?></p>
       <?php endif; ?>
-      <?php the_post_thumbnail( 'large', array( 'class' => 'post-img' ) ); ?>
+      <?php the_post_thumbnail( 'large', array( 'class' => ffr_classi_copertina() ) ); ?>
       <div class="post-testo"><?php the_content(); ?></div>
       <p class="post-note">I contenuti di FFRadiologica hanno finalità divulgative e non sostituiscono il parere del medico.</p>
       <a class="btn btn-primary" href="<?php echo esc_url( $blog . '#newsletter' ); ?>">Iscriviti alla newsletter</a>
