@@ -118,6 +118,7 @@ add_action( 'admin_init', function () {
 	$pagina = get_page_by_path( 'privacy' );
 	if ( $pagina ) {
 		$frasi = array(
+			'<strong>dal sito stesso</strong>. Se non accetti Google Analytics, l\'unico servizio esterno è il modulo della newsletter, nella Home e nella pagina Blog.' => '<strong>dal sito stesso</strong>, compreso il modulo della newsletter.',
 			'<strong>dal sito stesso</strong>. L\'unico servizio esterno è il modulo della newsletter, nella Home e nella pagina Blog.' => '<strong>dal sito stesso</strong>, compreso il modulo della newsletter.',
 			'e i dati che dimostrano l\'iscrizione, come data e ora del consenso.' => 'e i dati che dimostrano l\'iscrizione: data e ora, indirizzo IP e scelte che hai fatto nel modulo.',
 			' Nella Home e nella pagina Blog il modulo della newsletter viene caricato dai server di EmailOctopus, che ricevono gli stessi dati tecnici.' => '',

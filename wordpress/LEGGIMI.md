@@ -4,6 +4,7 @@ Tema che riproduce il sito statico della cartella principale. Il sito online non
 
 - `tema/`: il tema. `wp.css` adatta i blocchi alla grafica di `style.css`; `inc/semina.php` crea pagine, foto, menu e date alla prima attivazione; `inc/date.php` e `inc/spettacoli.php` sono le schede del pannello.
 - `tema/inc/mailpoet.php`: prepara MailPoet (lista, modulo, impostazioni privacy). Il sito passa da EmailOctopus a MailPoet quando il modulo "Newsletter FFRadiologica" viene acceso.
+- `tema/inc/statistiche.php` e `tema/js/statistiche.js`: Koko Analytics senza cookie e Google Analytics solo dopo il consenso. Banner e testi della Privacy compaiono quando Site Kit è collegato a Google Analytics; il codice di Google lo carica il tema, non Site Kit.
 - `strumenti/crea-zip.sh CARTELLA`: crea `ffradiologica-tema.zip`, con grafica, font e immagini presi dal sito statico.
 - `strumenti/converti.mjs`: rigenera `tema/contenuti/pagine.json` dalle pagine HTML (serve un WordPress di prova in funzione).
 

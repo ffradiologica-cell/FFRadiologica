@@ -202,3 +202,17 @@ p.clink a span{align-self:start;line-height:27px}
 .pagina-newsletter{max-width:760px}
 .pagina-newsletter h1{margin-bottom:18px;font-size:clamp(1.9rem,4.5vw,2.8rem)}
 .pagina-newsletter a{border-bottom:1.5px solid var(--ink)}
+
+/* ---------- Riquadro dei cookie ---------- */
+.cookie{position:fixed;z-index:70;left:20px;bottom:20px;width:min(440px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;padding:22px 24px 24px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow)}
+.cookie[hidden]{display:none}
+.cookie:focus{outline:none}
+.cookie h2{margin:0 40px 10px 0;font-size:1.35rem}
+.cookie p{margin:0 0 16px;font-size:.95rem;line-height:1.5;color:var(--ink-dim)}
+.cookie a{color:var(--ink);border-bottom:1.5px solid var(--ink)}
+.cookie-scelte{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cookie-scelte .btn{justify-content:center}
+.cookie-chiudi{position:absolute;top:12px;right:12px;width:40px;height:40px;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.cookie-riapri{background:none;border:0;color:var(--ink-dim);cursor:pointer;font-family:"Space Mono",monospace;font-size:12px;padding:6px 8px}
+.cookie-riapri:hover{color:var(--cyan)}
+@media(max-width:480px){.cookie{left:12px;bottom:12px;width:calc(100vw - 24px);padding:18px}}
