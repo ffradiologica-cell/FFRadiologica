@@ -146,6 +146,13 @@ p.clink a span{align-self:start;line-height:27px}
 .post-testo .wp-block-image{margin:26px 0}
 .post-testo .wp-block-image img{height:auto;border:1.5px solid var(--ink);border-radius:var(--radius)}
 .post-testo .wp-block-image.is-style-senza-bordo img{border:0;border-radius:0}
+/* Immagini allineate dall'editor: a sinistra o a destra il testo scorre accanto, sul telefono restano sopra al testo. */
+.post-testo .aligncenter,.post-testo .alignleft,.post-testo .alignright{margin-inline:auto}
+.post-testo::after{content:"";display:block;clear:both}
+@media(min-width:760px){
+  .post-testo .alignleft{float:left;margin:6px 28px 14px 0}
+  .post-testo .alignright{float:right;margin:6px 0 14px 28px}
+}
 .post-testo figcaption{font-size:.9rem;color:var(--ink-dim);text-align:left}
 .post-testo .wp-block-quote p{margin:0}
 .post-testo .wp-block-quote cite{font-family:"Instrument Sans",sans-serif;font-size:.95rem;font-style:normal}
