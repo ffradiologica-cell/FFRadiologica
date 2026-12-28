@@ -5,6 +5,6 @@
 .circled::after,.text-highlight{animation:none!important}
 .circled::after{transform:none}
 .text-highlight{background-size:100% 100%}
-.card-click .card-link a::after{content:none}
+.card .card-link a::after,.banner .wp-block-button__link::before{content:none!important}
 .about-grid .portrait{position:static}
 .wp-block-gallery.carousel{display:flex;overflow:visible;padding:10px}

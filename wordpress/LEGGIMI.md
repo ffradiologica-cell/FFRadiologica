@@ -7,6 +7,7 @@ Tema che riproduce il sito statico della cartella principale. Il sito online non
 - `tema/inc/statistiche.php` e `tema/js/statistiche.js`: Koko Analytics senza cookie e Google Analytics solo dopo il consenso. Banner e testi della Privacy compaiono quando Site Kit è collegato a Google Analytics; il codice di Google lo carica il tema, non Site Kit.
 - `tema/inc/immagini.php` e `tema/js/immagini-articolo.js`: negli articoli, scelta "Senza bordo" per ogni immagine e per l'immagine in evidenza.
 - `tema/inc/editor.php`: rende visibile il testo selezionato nell'editor con Safari 27.3 (difetto di WordPress).
+- `tema/inc/colonna.php`: colonna accanto agli articoli (articoli simili, spettacoli finché gli articoli sono pochi, newsletter).
 - `strumenti/crea-zip.sh CARTELLA`: crea `ffradiologica-tema.zip`, con grafica, font e immagini presi dal sito statico.
 - `strumenti/converti.mjs`: rigenera `tema/contenuti/pagine.json` dalle pagine HTML (serve un WordPress di prova in funzione).
 

@@ -72,9 +72,25 @@ p.card-link{width:fit-content;margin-bottom:0;color:var(--ink);font-size:12.5px}
 .latest-head p.card-link{margin:0}
 p.card-link::after{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:var(--i-freccia) center/contain no-repeat;mask:var(--i-freccia) center/contain no-repeat;transition:transform .18s var(--ease)}
 p.card-link:hover::after{transform:translateX(4px)}
-/* tutta la scheda si può cliccare */
+
+/* ---------- Riquadri cliccabili per intero ----------
+   Il link del riquadro si allarga fino a coprirlo tutto: resta un solo link, anche per tastiera e lettori di schermo.
+   Nei riquadri con un pulsante si muove il riquadro e non il pulsante, che altrimenti si riprenderebbe il link. */
 .card-click .card-link::after{position:static}
-.card-click .card-link a::after{content:"";position:absolute;inset:0}
+.card .card-link a::after,
+.post-feature .btn::before,
+.banner .btn::before,
+.banner .wp-block-button:only-child > .wp-block-button__link::before,
+.date-info :is(h2,h3) a::after{content:"";position:absolute;inset:0}
+.post-feature,.banner,.date{position:relative;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.post-feature:hover,
+.banner:has(.btn,.wp-block-button:only-child):hover,
+.date:has(.date-info :is(h2,h3) a):hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.post-feature .btn,.banner .btn,.banner .wp-block-button,.banner .wp-block-button > .wp-block-button__link{transform:none!important}
+/* gli altri link dentro un riquadro restano cliccabili per conto loro */
+.date > .btn,
+.card p:not(.card-link) a,
+.banner p a{position:relative;z-index:1}
 
 /* ---------- Immagini ---------- */
 .wp-block-image{margin:0}
@@ -161,6 +177,24 @@ p.clink a span{align-self:start;line-height:27px}
 .page-numbers{font-family:"Space Mono",monospace;font-size:13px;padding:8px 13px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius)}
 .page-numbers.current{background:var(--postit)}
 .screen-reader-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Colonna accanto all'articolo; su schermi stretti va sotto, prima dei commenti. */
+.accanto-dentro{display:grid;gap:14px}
+.accanto h2{margin:0 0 2px;font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.4rem;letter-spacing:0}
+.accanto-voce{display:flex;align-items:center;gap:14px;padding:12px;background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.accanto-voce:hover,.accanto-newsletter:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow)}
+.accanto-voce img{flex:0 0 76px;width:76px;height:76px;object-fit:cover;border:1.5px solid var(--ink);border-radius:var(--radius)}
+.accanto-voce strong{display:block;font-size:1rem;line-height:1.25}
+.accanto-voce span span{display:block;margin-top:5px;font-family:"Space Mono",monospace;font-size:12px;color:var(--ink-dim)}
+.accanto-newsletter{display:block;margin-top:10px;padding:18px;background:var(--postit);border:1.5px solid var(--ink);border-radius:var(--radius);transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
+.accanto-newsletter strong{display:block;margin-bottom:6px;font-family:"Permanent Marker",cursive;font-weight:400;font-size:1.25rem;line-height:1.2}
+.accanto{margin-top:40px;max-width:760px}
+@media(min-width:980px){
+  .con-colonna{display:grid;grid-template-columns:minmax(0,760px) minmax(230px,1fr);column-gap:32px;align-items:start}
+  .con-colonna > *{grid-column:1}
+  .con-colonna > .accanto{grid-column:2;grid-row:1 / span 2;align-self:stretch;margin-top:0}
+}
+@media(min-width:980px) and (min-height:760px){ .accanto-dentro{position:sticky;top:96px} }
 
 /* ---------- Commenti ---------- */
 .commenti{max-width:760px;margin-top:48px}
